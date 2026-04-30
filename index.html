@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKIY STORE | Premium Roblox Map</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .neon-border:focus { border-color: #3b82f6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#050505] text-slate-200 min-h-screen" x-data="storeData()">
+
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-900/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-900/20 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="max-w-md mx-auto px-6 py-10">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold tracking-tighter text-white">IKIY <span class="text-blue-500">STORE</span></h1>
+            <p class="text-[10px] uppercase tracking-[0.3em] text-slate-500 mt-2 font-bold">Premium Roblox Architecture</p>
+        </header>
+
+        <nav class="flex justify-center gap-2 mb-10 p-1.5 glass rounded-2xl">
+            <template x-for="n in navs">
+                <button @click="page = n.id" 
+                    :class="page === n.id ? n.color + ' text-white' : 'text-slate-400 hover:text-white'"
+                    class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300" 
+                    x-text="n.label"></button>
+            </template>
+        </nav>
+
+        <main>
+            <div x-show="page === 'home'" x-transition>
+                <h2 class="text-sm font-bold mb-4 ml-1 text-slate-400 uppercase tracking-widest">Jasa Buat Map</h2>
+                <div class="grid grid-cols-1 gap-3">
+                    <template x-for="s in services">
+                        <button @click="selectService(s)" class="glass p-5 rounded-2xl text-left hover:border-blue-500/50 transition-all group">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg group-hover:text-blue-400" x-text="s"></span>
+                                <span class="text-xs text-blue-500 font-bold">PILIH</span>
+                            </div>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <div x-show="page === 'order'" x-transition>
+                <div class="glass p-6 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <button @click="page = 'home'" class="text-slate-500">←</button>
+                        <h2 class="font-bold">Checkout: <span class="text-blue-500" x-text="selectedService"></span></h2>
+                    </div>
+                    <div class="space-y-4">
+                        <input type="number" placeholder="Nomor WhatsApp" x-model="form.wa" class="w-full p-4 bg-black/40 rounded-xl border border-white/5 outline-none neon-border">
+                        <input type="text" placeholder="Budget (Contoh: 500k)" x-model="form.budget" class="w-full p-4 bg-black/40 rounded-xl border border-white/5 outline-none neon-border">
+                        <textarea placeholder="Catatan detail..." x-model="form.note" rows="3" class="w-full p-4 bg-black/40 rounded-xl border border-white/5 outline-none neon-border resize-none"></textarea>
+                        <button @click="submitOrder()" class="w-full bg-blue-600 hover:bg-blue-500 py-4 rounded-xl font-bold shadow-lg shadow-blue-600/20 transition-all active:scale-95">Kirim Orderan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="page === 'repair'" x-transition>
+                <h2 class="text-sm font-bold mb-4 text-slate-400 uppercase tracking-widest text-center">Layanan Perbaikan</h2>
+                <div class="space-y-2">
+                    <template x-for="r in repairs">
+                        <div class="glass p-4 rounded-xl flex justify-between items-center">
+                            <span class="font-semibold text-emerald-400" x-text="r"></span>
+                            <span class="text-[9px] bg-emerald-500/10 text-emerald-500 px-2 py-1 rounded-md font-bold uppercase">Ready</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div x-show="page === 'contact'" x-transition class="text-center">
+                <div class="glass p-8 rounded-3xl">
+                    <div class="w-20 h-20 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-full mx-auto mb-4 shadow-xl shadow-blue-500/20"></div>
+                    <h3 class="text-xl font-bold">IKIY ALWYS</h3>
+                    <p class="text-xs text-slate-500 mb-6 italic">Roblox Developer & Game Owner</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-4 bg-white/5 rounded-2xl border border-white/5">WhatsApp: 087812445345</div>
+                        <div class="p-4 bg-white/5 rounded-2xl border border-white/5">TikTok: @ikiyalwys</div>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="page === 'admin'" x-transition>
+                <div x-show="!isAdmin" class="glass p-6 rounded-2xl">
+                    <h2 class="font-bold text-red-500 mb-4">Admin Login</h2>
+                    <input type="password" placeholder="Password" x-model="pass" class="w-full p-4 bg-black/40 rounded-xl border border-white/5 outline-none mb-4">
+                    <button @click="login()" class="w-full bg-red-600 py-3 rounded-xl font-bold">Unlock Dashboard</button>
+                </div>
+                <div x-show="isAdmin">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold text-red-500 tracking-widest uppercase text-xs">Order Dashboard</h2>
+                        <button @click="isAdmin = false; pass = ''" class="text-[10px] text-slate-500">Logout</button>
+                    </div>
+                    <div class="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+                        <template x-if="orders.length === 0">
+                            <p class="text-center text-slate-600 py-10">Belum ada orderan masuk.</p>
+                        </template>
+                        <template x-for="o in orders">
+                            <div class="glass p-4 rounded-xl border-l-2 border-blue-500">
+                                <div class="flex justify-between font-bold text-blue-400 text-sm mb-2">
+                                    <span x-text="o.service"></span>
+                                    <span class="text-slate-500 text-[10px]" x-text="o.time"></span>
+                                </div>
+                                <div class="text-xs space-y-1">
+                                    <p><span class="text-slate-500">WA:</span> <span x-text="o.wa"></span></p>
+                                    <p><span class="text-slate-500">Budget:</span> <span class="text-emerald-500" x-text="o.budget"></span></p>
+                                    <p class="italic text-slate-400 mt-2" x-text="'&quot;' + o.note + '&quot;'"></p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-20 text-center">
+            <p class="text-[9px] text-slate-600 uppercase tracking-widest font-bold">Created By Ikiy Store • 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        function storeData() {
+            return {
+                page: 'home',
+                selectedService: '',
+                isAdmin: false,
+                pass: '',
+                orders: JSON.parse(localStorage.getItem('ikiy_orders') || '[]'),
+                form: { wa: '', budget: '', note: '' },
+                navs: [
+                    { id: 'home', label: 'Build', color: 'bg-blue-600' },
+                    { id: 'repair', label: 'Repair', color: 'bg-emerald-600' },
+                    { id: 'contact', label: 'Dev', color: 'bg-pink-600' },
+                    { id: 'admin', label: 'Admin', color: 'bg-red-600' }
+                ],
+                services: ["CLUB", "MOUNT PULAU APUNG", "HANGOUT", "BAINROT", "SUNAMI", "TOWER"],
+                repairs: ["ON MIC", "ADD PLACES", "MODEL 3D", "SUMMIT KIT", "DEKOR", "FIX SKY", "CUSTOM"],
+                
+                selectService(s) {
+                    this.selectedService = s;
+                    this.page = 'order';
+                },
+                
+                submitOrder() {
+                    if(!this.form.wa) return alert('Isi No WA dulu bos!');
+                    const newOrder = {
+                        service: this.selectedService,
+                        wa: this.form.wa,
+                        budget: this.form.budget,
+                        note: this.form.note,
+                        time: new Date().toLocaleTimeString()
+                    };
+                    this.orders.unshift(newOrder);
+                    localStorage.setItem('ikiy_orders', JSON.stringify(this.orders));
+                    alert('🔥 Orderan Berhasil! Cek di menu Admin.');
+                    this.form = { wa: '', budget: '', note: '' };
+                    this.page = 'home';
+                },
+                
+                login() {
+                    if(this.pass === 'ikiygasima123') this.isAdmin = true;
+                    else alert('Password Salah!');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
